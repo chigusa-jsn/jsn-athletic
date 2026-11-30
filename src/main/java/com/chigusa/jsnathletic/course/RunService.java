@@ -110,7 +110,7 @@ public final class RunService {
         String course = courseName(p.serverLevel(), r.start);
         p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1F, 1F);
         Component msg = Component.literal("§6§l GOAL！ §r§f" + p.getName().getString() + " が「" + course + "」を " + time(ticks) + " でクリア"
-                + (pb ? (before > 0 ? " §a（自己ベスト更新！）" : " §a（初クリア！）") : "") + (rank == 1 ? " §e♛ コース新記録！" : rank > 0 ? " §7" + rank + "位" : ""));
+                + (pb ? (before > 0 ? " §a（自己ベスト更新！）" : " §a（初クリア！）") : " §7（自己ベスト " + time(before) + " には届かず。ランキングは速い記録だけ残るよ）") + (rank == 1 ? " §e♛ コース新記録！" : rank > 0 ? " §7" + rank + "位" : ""));
         for (ServerPlayer o : p.server.getPlayerList().getPlayers())
             if (o.level() == p.level() && o.distanceToSqr(p) < 128 * 128) o.sendSystemMessage(msg);
         PacketDistributor.sendToPlayer(p, new Net.Hud(false, ticks, Math.min(ticks, before > 0 ? before : ticks), course, r.falls, true));
@@ -167,6 +167,26 @@ public final class RunService {
     @SubscribeEvent
     public static void death(LivingDeathEvent e) {
         if (e.getEntity() instanceof ServerPlayer p) quit(p);
+    }
+
+    /**
+     * 足元の床を毎tick確かめる（うすい床は、マイクラの「踏んだとき」がうまく呼ばれないことがあるので）。
+     * 足のあるマス（うすい床の中）と、その下のマスを見る。
+     */
+    @SubscribeEvent
+    public static void playerTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || p.isSpectator()) return;
+        BlockPos feet = p.blockPosition();
+        for (BlockPos at : new BlockPos[]{feet, feet.below()}) {
+            if (p.level().getBlockState(at).getBlock() instanceof CourseBlock cb) {
+                // 床の上に立っている（足の高さが床の上面あたり）ときだけ
+                double top = at.getY() + 2 / 16.0;
+                if (p.getY() >= top - 0.05 && p.getY() <= top + 0.6) {
+                    step(p, at, cb.kind);
+                }
+                return;
+            }
+        }
     }
 
     @SubscribeEvent

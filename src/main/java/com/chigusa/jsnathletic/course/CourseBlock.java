@@ -55,12 +55,6 @@ public class CourseBlock extends BaseEntityBlock {
     }
 
     @Override
-    public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
-        if (entity instanceof ServerPlayer p) RunService.step(p, pos, kind);
-        super.stepOn(level, pos, state, entity);
-    }
-
-    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player instanceof ServerPlayer p) RunService.info(p, pos, kind);
         return InteractionResult.sidedSuccess(level.isClientSide);
