@@ -19,6 +19,7 @@ public class MoverRenderer implements BlockEntityRenderer<MoverBlockEntity> {
 
     @Override
     public void render(MoverBlockEntity be, float partial, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
+        light = Draw.lightAround(be);
         if (be.mode != MoverBlockEntity.ROTATE || !be.arms || be.getLevel() == null) return;
         double t = be.getLevel().getGameTime() + partial;
         double phase = be.phaseAt(t);

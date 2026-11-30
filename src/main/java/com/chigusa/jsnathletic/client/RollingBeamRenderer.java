@@ -21,6 +21,7 @@ public class RollingBeamRenderer implements BlockEntityRenderer<RollingBeamBlock
 
     @Override
     public void render(RollingBeamBlockEntity be, float partial, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
+        light = Draw.lightAround(be);
         if (be.getLevel() == null) return;
         double ang = be.phaseAt(be.getLevel().getGameTime() + partial);
         double w = be.width, L = be.length, h = w / 2;

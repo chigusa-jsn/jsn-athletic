@@ -19,6 +19,7 @@ public class SpinBarRenderer implements BlockEntityRenderer<SpinBarBlockEntity> 
 
     @Override
     public void render(SpinBarBlockEntity be, float partial, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
+        light = Draw.lightAround(be);
         if (be.getLevel() == null) return;
         double a0 = be.angleAt(be.getLevel().getGameTime() + partial);
         double y = 1 + be.height;

@@ -19,6 +19,7 @@ public class PendulumRenderer implements BlockEntityRenderer<PendulumBlockEntity
 
     @Override
     public void render(PendulumBlockEntity be, float partial, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
+        light = Draw.lightAround(be);
         if (be.getLevel() == null) return;
         double a = be.angle(be.getLevel().getGameTime() + partial);
         ps.pushPose();
