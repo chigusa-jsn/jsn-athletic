@@ -21,7 +21,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * 自分のキャラの動き（プレイヤーの動きは画面側で決まるので、ここで計算する）
  * ・動く足場に乗っていたら、一緒に運ぶ
  * ・回るバーに当たったら、はじき飛ばす
- * ・Rキー：チェックポイントにもどる（長押しでやめる）
+ * ・Hキー：チェックポイントにもどる（長押しでやめる）
  */
 @EventBusSubscriber(modid = JsnAthletic.MODID, value = Dist.CLIENT)
 public final class ClientEvents {

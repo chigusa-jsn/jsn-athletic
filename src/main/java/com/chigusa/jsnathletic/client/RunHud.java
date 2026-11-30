@@ -61,7 +61,7 @@ public final class RunHud {
             g.pose().popPose();
             String sub = (best > 0 ? "§e♛ " + time(best * 50L) + "  " : "") + "§7" + course + (falls > 0 ? "  §c落ちた " + falls : "");
             g.drawCenteredString(f, sub, cx, 26, 0xFFFFFF);
-            g.drawCenteredString(f, "§8Rキー：チェックポイントへ（長押しでやめる）", cx, 37, 0xFFFFFF);
+            g.drawCenteredString(f, "§8" + ClientSetup.RETRY.getTranslatedKeyMessage().getString() + "キー：チェックポイントへ（長押しでやめる）", cx, 37, 0xFFFFFF);
         } else if (doneAt > 0 && now - doneAt < 6000) {
             g.pose().pushPose();
             g.pose().translate(cx, 10, 0);

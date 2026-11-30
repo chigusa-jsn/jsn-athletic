@@ -17,7 +17,7 @@ import org.lwjgl.glfw.GLFW;
 
 @EventBusSubscriber(modid = JsnAthletic.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ClientSetup {
-    public static final KeyMapping RETRY = new KeyMapping("key.jsn_athletic.retry", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, "key.categories.jsn_athletic");
+    public static final KeyMapping RETRY = new KeyMapping("key.jsn_athletic.retry", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H, "key.categories.jsn_athletic");
 
     @SubscribeEvent
     public static void setup(FMLClientSetupEvent e) {

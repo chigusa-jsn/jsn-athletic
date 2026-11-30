@@ -33,7 +33,7 @@ import java.util.UUID;
 
 /**
  * タイム計測：スタートの床から出た瞬間から、ゴールの床に乗るまで。
- * チェックポイントに乗ると、落ちたとき（またはRキー）にそこへもどれる。
+ * チェックポイントに乗ると、落ちたとき（またはHキー）にそこへもどれる。
  */
 @EventBusSubscriber(modid = JsnAthletic.MODID)
 public final class RunService {
@@ -122,14 +122,14 @@ public final class RunService {
         PacketDistributor.sendToPlayer(p, new Net.Hud(true, elapsed, best, courseName(p.serverLevel(), r.start), r.falls, done));
     }
 
-    /** Rキー：チェックポイント（なければスタート）へもどる */
+    /** Hキー：チェックポイント（なければスタート）へもどる */
     public static void retry(ServerPlayer p) {
         Run r = RUNS.get(p.getUUID());
         if (r == null) return;
         back(p, r);
     }
 
-    /** Rキーを長押し：やめる */
+    /** Hキーを長押し：やめる */
     public static void quit(ServerPlayer p) {
         if (RUNS.remove(p.getUUID()) != null) {
             p.displayClientMessage(Component.literal("§7タイム計測をやめたよ"), true);
@@ -197,7 +197,7 @@ public final class RunService {
     /** 床を右クリック：ランキング */
     public static void info(ServerPlayer p, BlockPos pos, CourseBlock.Kind kind) {
         if (kind != CourseBlock.Kind.START) {
-            p.displayClientMessage(Component.literal(kind == CourseBlock.Kind.GOAL ? "§6ゴール：ここに乗るとタイムが止まる" : "§bチェックポイント：落ちたらここから（Rキーでももどれる）"), true);
+            p.displayClientMessage(Component.literal(kind == CourseBlock.Kind.GOAL ? "§6ゴール：ここに乗るとタイムが止まる" : "§bチェックポイント：落ちたらここから（Hキーでももどれる）"), true);
             return;
         }
         String key = p.level().dimension().location().toString() + "|" + pos.asLong();

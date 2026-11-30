@@ -12,7 +12,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
-/** 通信：設定の変更・Rキー・タイムの表示 */
+/** 通信：設定の変更・Hキー・タイムの表示 */
 public final class Net {
     public record Config(BlockPos pos, String key, double value) implements CustomPacketPayload {
         public static final Type<Config> TYPE = new Type<>(JsnAthletic.id("config"));
